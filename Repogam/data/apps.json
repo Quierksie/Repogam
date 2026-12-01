@@ -1,0 +1,52 @@
+{
+  "_help": "Each app is a winget package id. Find more ids with:  winget search <name>",
+  "categories": [
+    {
+      "name": "Customization",
+      "apps": [
+        { "id": "RamenSoftware.Windhawk", "name": "Windhawk", "description": "Small mods for the taskbar, Start, Explorer and windows." },
+        { "id": "glzr-io.Zebar", "name": "Zebar", "description": "Custom status bars made with HTML/CSS. Can replace the taskbar." },
+        { "id": "AmN.yasb", "name": "YASB", "description": "Another custom bar, set up with simple config files." },
+        { "id": "glzr-io.GlazeWM", "name": "GlazeWM", "description": "Tiling window manager (windows arrange themselves, like i3 on Linux)." },
+        { "id": "Seelen.SeelenUI", "name": "Seelen UI", "description": "Replaces the whole desktop layout: bar, dock, tiling, launcher." },
+        { "id": "Rainmeter.Rainmeter", "name": "Rainmeter", "description": "Desktop widgets: clocks, system stats, launchers." },
+        { "id": "rocksdanister.LivelyWallpaper", "name": "Lively Wallpaper", "description": "Animated and interactive wallpapers." },
+        { "id": "CharlesMilette.TranslucentTB", "name": "TranslucentTB", "description": "Makes the stock taskbar clear or blurred." },
+        { "id": "valinet.ExplorerPatcher", "name": "ExplorerPatcher", "description": "Brings back Windows 10 / classic taskbar and Start options." },
+        { "id": "Open-Shell.Open-Shell-Menu", "name": "Open-Shell", "description": "Classic-style Start menu (Windows 7 / XP / 98 looks)." },
+        { "id": "Nilesoft.Shell", "name": "Nilesoft Shell", "description": "Fully customizable right-click menu." },
+        { "id": "Flow-Launcher.Flow-Launcher", "name": "Flow Launcher", "description": "Keyboard app launcher and search (like rofi / Spotlight)." },
+        { "id": "Microsoft.PowerToys", "name": "PowerToys", "description": "Microsoft's power-user extras: FancyZones, color picker, keyboard remaps." }
+      ]
+    },
+    {
+      "name": "Tools",
+      "apps": [
+        { "id": "Microsoft.Sysinternals.Autoruns", "name": "Autoruns", "description": "Shows EVERYTHING that starts with Windows. Best tool for boot debloat." },
+        { "id": "voidtools.Everything", "name": "Everything", "description": "Instant file search. Great if you turn off search indexing." },
+        { "id": "7zip.7zip", "name": "7-Zip", "description": "Open zip, rar, 7z and more." },
+        { "id": "Git.Git", "name": "Git", "description": "Version history for your settings folder (undo any change)." },
+        { "id": "Microsoft.VisualStudioCode", "name": "VS Code", "description": "Editor for config files and code." },
+        { "id": "Notepad++.Notepad++", "name": "Notepad++", "description": "Lightweight text editor." }
+      ]
+    },
+    {
+      "name": "Gaming & media",
+      "apps": [
+        { "id": "Valve.Steam", "name": "Steam", "description": "" },
+        { "id": "EpicGames.EpicGamesLauncher", "name": "Epic Games Launcher", "description": "" },
+        { "id": "Discord.Discord", "name": "Discord", "description": "" },
+        { "id": "OBSProject.OBSStudio", "name": "OBS Studio", "description": "Recording and streaming." },
+        { "id": "VideoLAN.VLC", "name": "VLC", "description": "Plays any video or audio file." }
+      ]
+    },
+    {
+      "name": "Browsers",
+      "apps": [
+        { "id": "Mozilla.Firefox", "name": "Firefox", "description": "" },
+        { "id": "Google.Chrome", "name": "Chrome", "description": "" },
+        { "id": "Brave.Brave", "name": "Brave", "description": "" }
+      ]
+    }
+  ]
+}

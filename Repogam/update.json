@@ -1,0 +1,6 @@
+{
+  "_help": "Put your GitHub repo here, like \"yourname/Repogam\". Leave it empty to turn updates off.",
+  "repo": "",
+  "branch": "main",
+  "checkOnStart": true
+}

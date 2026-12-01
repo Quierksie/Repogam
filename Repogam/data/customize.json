@@ -1,0 +1,387 @@
+{
+  "_help": "Each look has 'on' and 'off' actions. The first 'on' registry action is also used to check whether it's currently on. 'defaultOn' = what Windows does when the setting has never been changed. 'breaks' = side effect shown in the app.",
+  "looks": [
+    {
+      "id": "dark-apps",
+      "name": "Dark mode for apps",
+      "description": "Settings, File Explorer and apps that follow Windows go dark.",
+      "defaultOn": false,
+      "on": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "AppsUseLightTheme",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "off": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "AppsUseLightTheme",
+          "kind": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "dark-system",
+      "name": "Dark taskbar and Start",
+      "description": "The taskbar, Start menu and system popups go dark.",
+      "defaultOn": false,
+      "on": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "SystemUsesLightTheme",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "off": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "SystemUsesLightTheme",
+          "kind": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "transparency",
+      "name": "Transparency effects",
+      "description": "See-through blur on the taskbar, Start and some windows.",
+      "defaultOn": true,
+      "on": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "EnableTransparency",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "off": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "EnableTransparency",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "breaks": "Turning this off removes the see-through blur (nothing breaks)."
+    },
+    {
+      "id": "accent-taskbar",
+      "name": "Accent color on taskbar and Start",
+      "description": "Tints the taskbar and Start with your accent color (needs dark taskbar on).",
+      "defaultOn": false,
+      "on": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "ColorPrevalence",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "off": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+          "name": "ColorPrevalence",
+          "kind": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "taskbar-left",
+      "name": "Taskbar icons on the left",
+      "description": "Start button and icons sit on the left like older Windows, instead of the middle.",
+      "defaultOn": false,
+      "on": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarAl",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "off": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarAl",
+          "kind": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "hide-search",
+      "name": "Hide the search box on the taskbar",
+      "description": "You can still search by opening Start and typing.",
+      "defaultOn": false,
+      "on": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "SearchboxTaskbarMode",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "off": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "SearchboxTaskbarMode",
+          "kind": "DWord",
+          "value": 2
+        }
+      ],
+      "breaks": "No search box on the taskbar. Press Win or Win+S and type to search instead."
+    },
+    {
+      "id": "hide-taskview",
+      "name": "Hide the Task View button",
+      "description": "Removes the overlapping-squares button. Win+Tab still works.",
+      "defaultOn": false,
+      "on": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowTaskViewButton",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "off": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowTaskViewButton",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "breaks": "No Task View button. Win+Tab still opens it."
+    },
+    {
+      "id": "clock-seconds",
+      "name": "Seconds on the taskbar clock",
+      "description": "",
+      "defaultOn": false,
+      "on": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowSecondsInSystemClock",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "off": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowSecondsInSystemClock",
+          "kind": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "end-task",
+      "name": "'End task' when right-clicking taskbar apps",
+      "description": "Kill a frozen app straight from the taskbar.",
+      "defaultOn": false,
+      "on": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+          "name": "TaskbarEndTask",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "off": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+          "name": "TaskbarEndTask",
+          "kind": "DWord",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "start-no-recent",
+      "name": "Hide recent files and recommendations in Start",
+      "description": "Cleaner Start menu with just your apps.",
+      "defaultOn": false,
+      "on": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackDocs",
+          "kind": "DWord",
+          "value": 0
+        },
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_IrisRecommendations",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "off": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackDocs",
+          "kind": "DWord",
+          "value": 1
+        },
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_IrisRecommendations",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "breaks": "Recent-files lists when you right-click apps on the taskbar (jump lists) also go away."
+    },
+    {
+      "id": "classic-context",
+      "name": "Classic right-click menu",
+      "description": "Full right-click menu right away, no 'Show more options' step.",
+      "defaultOn": false,
+      "on": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+          "name": "",
+          "kind": "String",
+          "value": ""
+        }
+      ],
+      "off": [
+        {
+          "type": "deleteKey",
+          "path": "HKCU:\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}"
+        }
+      ],
+      "breaks": "Some newer apps only add their right-click options to the new Windows 11 menu, so those options won't show up."
+    },
+    {
+      "id": "file-extensions",
+      "name": "Show file extensions",
+      "description": "See .exe, .png, .txt and so on at the end of file names.",
+      "defaultOn": false,
+      "on": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "HideFileExt",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "off": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "HideFileExt",
+          "kind": "DWord",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "hidden-files",
+      "name": "Show hidden files",
+      "description": "",
+      "defaultOn": false,
+      "on": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Hidden",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "off": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Hidden",
+          "kind": "DWord",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "explorer-thispc",
+      "name": "File Explorer opens to 'This PC'",
+      "description": "Instead of Home / recent files.",
+      "defaultOn": false,
+      "on": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "LaunchTo",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "off": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "LaunchTo",
+          "kind": "DWord",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "configLinks": [
+    {
+      "name": "Repogam data folder",
+      "path": "{root}\\data"
+    },
+    {
+      "name": "Zebar config",
+      "path": "%USERPROFILE%\\.glzr\\zebar"
+    },
+    {
+      "name": "GlazeWM config",
+      "path": "%USERPROFILE%\\.glzr\\glazewm\\config.yaml"
+    },
+    {
+      "name": "YASB config",
+      "path": "%USERPROFILE%\\.config\\yasb"
+    },
+    {
+      "name": "Windhawk",
+      "path": "%ProgramFiles%\\Windhawk\\windhawk.exe"
+    },
+    {
+      "name": "Rainmeter skins",
+      "path": "%USERPROFILE%\\Documents\\Rainmeter\\Skins"
+    },
+    {
+      "name": "Nilesoft Shell folder",
+      "path": "%ProgramFiles%\\Nilesoft Shell"
+    }
+  ]
+}

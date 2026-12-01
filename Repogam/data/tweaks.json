@@ -1,0 +1,433 @@
+{
+  "_help": "Each tweak is a list of actions. Action types: registry, service, task, appx, command. 'undoValue' / 'undoStartup' / 'undo' say how Undo puts it back. Registry actions with no undoValue get deleted on Undo (back to Windows' default). 'breaks' = what stops working if you apply it (shown in the app).",
+  "tweaks": [
+    {
+      "id": "telemetry",
+      "category": "Privacy",
+      "level": "safe",
+      "name": "Turn off telemetry",
+      "description": "Stops the services that send usage data to Microsoft and sets the data-collection policy to the lowest level.",
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "AllowTelemetry",
+          "kind": "DWord",
+          "value": 0
+        },
+        {
+          "type": "service",
+          "name": "DiagTrack",
+          "startup": "Disabled",
+          "undoStartup": "Automatic"
+        },
+        {
+          "type": "service",
+          "name": "dmwappushservice",
+          "startup": "Disabled",
+          "undoStartup": "Manual"
+        }
+      ],
+      "breaks": "Windows Insider Program (preview builds) won't let you join. Feedback Hub can't attach diagnostic data. 'Tailored experiences' tips stop."
+    },
+    {
+      "id": "telemetry-tasks",
+      "category": "Privacy",
+      "level": "safe",
+      "name": "Turn off telemetry scheduled tasks",
+      "description": "Disables background jobs that collect compatibility and usage data. Less stuff waking up after boot.",
+      "actions": [
+        {
+          "type": "task",
+          "taskPath": "\\Microsoft\\Windows\\Application Experience\\",
+          "taskName": "Microsoft Compatibility Appraiser"
+        },
+        {
+          "type": "task",
+          "taskPath": "\\Microsoft\\Windows\\Application Experience\\",
+          "taskName": "ProgramDataUpdater"
+        },
+        {
+          "type": "task",
+          "taskPath": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+          "taskName": "Consolidator"
+        },
+        {
+          "type": "task",
+          "taskPath": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\",
+          "taskName": "UsbCeip"
+        },
+        {
+          "type": "task",
+          "taskPath": "\\Microsoft\\Windows\\Autochk\\",
+          "taskName": "Proxy"
+        },
+        {
+          "type": "task",
+          "taskPath": "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+          "taskName": "DmClient"
+        },
+        {
+          "type": "task",
+          "taskPath": "\\Microsoft\\Windows\\Feedback\\Siuf\\",
+          "taskName": "DmClientOnScenarioDownload"
+        }
+      ],
+      "breaks": "Windows won't pre-check your apps/hardware for compatibility before a big upgrade, so you get fewer 'this app may not work' warnings. PC Health Check results can be less accurate."
+    },
+    {
+      "id": "ads",
+      "category": "Privacy",
+      "level": "safe",
+      "name": "Turn off ads, tips and auto-installed apps",
+      "description": "Stops 'suggested' apps from installing themselves, removes tips and suggestions in Settings and Start, and turns off the advertising ID.",
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SilentInstalledAppsEnabled",
+          "kind": "DWord",
+          "value": 0,
+          "undoValue": 1
+        },
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SystemPaneSuggestionsEnabled",
+          "kind": "DWord",
+          "value": 0,
+          "undoValue": 1
+        },
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SoftLandingEnabled",
+          "kind": "DWord",
+          "value": 0,
+          "undoValue": 1
+        },
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338388Enabled",
+          "kind": "DWord",
+          "value": 0,
+          "undoValue": 1
+        },
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338389Enabled",
+          "kind": "DWord",
+          "value": 0,
+          "undoValue": 1
+        },
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-353694Enabled",
+          "kind": "DWord",
+          "value": 0,
+          "undoValue": 1
+        },
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-353696Enabled",
+          "kind": "DWord",
+          "value": 0,
+          "undoValue": 1
+        },
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "name": "Enabled",
+          "kind": "DWord",
+          "value": 0,
+          "undoValue": 1
+        }
+      ],
+      "breaks": "Nothing you'd notice. You stop getting tips about new Windows features, and ads inside apps aren't personalized anymore."
+    },
+    {
+      "id": "copilot-recall",
+      "category": "AI & web",
+      "level": "safe",
+      "name": "Turn off Copilot and Recall",
+      "description": "Sets the policies that turn off Windows Copilot and Recall (the feature that screenshots your activity).",
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "name": "TurnOffWindowsCopilot",
+          "kind": "DWord",
+          "value": 1
+        },
+        {
+          "type": "registry",
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "DisableAIDataAnalysis",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "breaks": "Copilot (Win+C / Copilot key) and Recall's searchable timeline of past activity stop working. Copilot in Edge and Office isn't affected."
+    },
+    {
+      "id": "bing-start",
+      "category": "AI & web",
+      "level": "safe",
+      "name": "Remove Bing web results from Start search",
+      "description": "Start search only searches your PC instead of also sending what you type to Bing. Makes search faster too.",
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+          "name": "DisableSearchBoxSuggestions",
+          "kind": "DWord",
+          "value": 1
+        }
+      ],
+      "breaks": "Typing a question or website in Start won't show web results; you'll need to open a browser for that. Local app, file and settings search are unaffected."
+    },
+    {
+      "id": "widgets",
+      "category": "AI & web",
+      "level": "safe",
+      "name": "Turn off Widgets (news feed)",
+      "description": "Removes the news/weather Widgets board and stops it from running in the background.",
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+          "name": "AllowNewsAndInterests",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "breaks": "The Widgets board (Win+W) and the weather/news button on the taskbar go away. Xbox Game Bar widgets are unaffected."
+    },
+    {
+      "id": "bloat-apps",
+      "category": "Apps",
+      "level": "safe",
+      "name": "Remove preinstalled junk apps",
+      "description": "Uninstalls Clipchamp, News, Weather, Solitaire, Teams, new Outlook, Copilot app, Feedback Hub, To Do, Power Automate, Get Help, Tips, Maps and Office Hub. Keeps the Store, Xbox and Game Pass. Undo = reinstall from the Store.",
+      "actions": [
+        {
+          "type": "appx",
+          "name": "Clipchamp.Clipchamp"
+        },
+        {
+          "type": "appx",
+          "name": "Microsoft.BingNews"
+        },
+        {
+          "type": "appx",
+          "name": "Microsoft.BingWeather"
+        },
+        {
+          "type": "appx",
+          "name": "Microsoft.BingSearch"
+        },
+        {
+          "type": "appx",
+          "name": "Microsoft.MicrosoftSolitaireCollection"
+        },
+        {
+          "type": "appx",
+          "name": "MSTeams"
+        },
+        {
+          "type": "appx",
+          "name": "Microsoft.OutlookForWindows"
+        },
+        {
+          "type": "appx",
+          "name": "Microsoft.Copilot"
+        },
+        {
+          "type": "appx",
+          "name": "Microsoft.WindowsFeedbackHub"
+        },
+        {
+          "type": "appx",
+          "name": "Microsoft.Todos"
+        },
+        {
+          "type": "appx",
+          "name": "Microsoft.PowerAutomateDesktop"
+        },
+        {
+          "type": "appx",
+          "name": "Microsoft.GetHelp"
+        },
+        {
+          "type": "appx",
+          "name": "Microsoft.Getstarted"
+        },
+        {
+          "type": "appx",
+          "name": "Microsoft.WindowsMaps"
+        },
+        {
+          "type": "appx",
+          "name": "Microsoft.MicrosoftOfficeHub"
+        },
+        {
+          "type": "appx",
+          "name": "Microsoft.549981C3F5F10"
+        }
+      ],
+      "breaks": "Those apps are gone: Clipchamp video editor, new Outlook mail, Teams (free) chat, Copilot app, Feedback Hub (can't send feedback to Microsoft), To Do lists, offline Maps, Tips. Get Help is removed too, and some Windows troubleshooters open through it, so those links won't open."
+    },
+    {
+      "id": "onedrive",
+      "category": "Apps",
+      "level": "advanced",
+      "name": "Uninstall OneDrive",
+      "description": "Removes OneDrive and its startup entry. Make sure nothing you need is only stored in OneDrive first.",
+      "actions": [
+        {
+          "type": "command",
+          "run": "winget uninstall --id Microsoft.OneDrive --silent --accept-source-agreements",
+          "undo": "winget install --id Microsoft.OneDrive -e --accept-package-agreements --accept-source-agreements"
+        }
+      ],
+      "breaks": "Desktop/Documents/Pictures stop backing up to the cloud. Files that were 'online-only' aren't on your PC. AutoSave in Word/Excel/PowerPoint stops (it needs OneDrive)."
+    },
+    {
+      "id": "delivery-opt",
+      "category": "Updates",
+      "level": "safe",
+      "name": "Stop sharing updates with other PCs",
+      "description": "Windows normally uploads updates to strangers' PCs over the internet. This turns that off (updates still download normally).",
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+          "name": "DODownloadMode",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "breaks": "Nothing breaks. If several Windows PCs share your home network, each downloads updates on its own instead of sharing."
+    },
+    {
+      "id": "feature-updates",
+      "category": "Updates",
+      "level": "safe",
+      "name": "Hold big feature updates for a year",
+      "description": "Security updates still install every month, but big yearly Windows versions wait 365 days, so they don't break your mods by surprise.",
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferFeatureUpdates",
+          "kind": "DWord",
+          "value": 1
+        },
+        {
+          "type": "registry",
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferFeatureUpdatesPeriodInDays",
+          "kind": "DWord",
+          "value": 365
+        }
+      ],
+      "breaks": "New Windows features arrive up to a year late. A rare game or app that needs the newest Windows version may ask you to update first; Undo this, then update."
+    },
+    {
+      "id": "background-apps",
+      "category": "Boot & background",
+      "level": "advanced",
+      "name": "Stop Store apps from running in the background",
+      "description": "Store apps only run when you open them. Normal programs (Discord, Steam) aren't affected. Store apps that notify you in the background, like Phone Link, will stop doing that.",
+      "actions": [
+        {
+          "type": "registry",
+          "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+          "name": "LetAppsRunInBackground",
+          "kind": "DWord",
+          "value": 2
+        }
+      ],
+      "breaks": "Store apps go quiet when closed: Phone Link texts/calls, Store WhatsApp/Messenger messages, Mail & Calendar reminders and Clock alarms. Xbox app downloads may pause when the app is closed."
+    },
+    {
+      "id": "hibernation",
+      "category": "Boot & background",
+      "level": "advanced",
+      "name": "Turn off hibernation and Fast Startup",
+      "description": "Frees several GB of disk (hiberfil.sys) and makes every boot a true fresh start. Trade-off: cold boots from Shut Down can be a second or two slower.",
+      "actions": [
+        {
+          "type": "command",
+          "run": "powercfg /h off",
+          "undo": "powercfg /h on"
+        }
+      ],
+      "breaks": "No Hibernate option, and Fast Startup is off. Laptops can't hibernate to save your work when the battery runs out; they shut off instead."
+    },
+    {
+      "id": "search-index",
+      "category": "Boot & background",
+      "level": "advanced",
+      "name": "Turn off search indexing",
+      "description": "Stops Windows from constantly scanning your files. Start search still works but is slower for finding files (apps are fine). Tip: install 'Everything' for instant file search instead.",
+      "actions": [
+        {
+          "type": "service",
+          "name": "WSearch",
+          "startup": "Disabled",
+          "undoStartup": "AutomaticDelayed"
+        }
+      ],
+      "breaks": "Searching inside documents, and Outlook (classic) mail search, get slow or stop finding things. File Explorer search gets slower. App and Settings search still work."
+    },
+    {
+      "id": "spooler",
+      "category": "Boot & background",
+      "level": "advanced",
+      "name": "Printing service only when needed",
+      "description": "If you don't own a printer, the print service doesn't need to start with Windows.",
+      "actions": [
+        {
+          "type": "service",
+          "name": "Spooler",
+          "startup": "Manual",
+          "undoStartup": "Automatic"
+        }
+      ],
+      "breaks": "Printing, 'Microsoft Print to PDF' and finding printers stop working until the service runs again. Use Undo, or run 'net start spooler' as admin when you need to print."
+    },
+    {
+      "id": "misc-services",
+      "category": "Boot & background",
+      "level": "advanced",
+      "name": "Trim unused services",
+      "description": "Offline maps downloader goes to 'only when needed'; store-demo mode and fax get turned off.",
+      "actions": [
+        {
+          "type": "service",
+          "name": "MapsBroker",
+          "startup": "Manual",
+          "undoStartup": "AutomaticDelayed"
+        },
+        {
+          "type": "service",
+          "name": "RetailDemo",
+          "startup": "Disabled",
+          "undoStartup": "Manual"
+        },
+        {
+          "type": "service",
+          "name": "Fax",
+          "startup": "Disabled",
+          "undoStartup": "Manual"
+        }
+      ],
+      "breaks": "Offline Maps stop updating on their own. Windows Fax doesn't work (scanning still does). Store demo mode is off, which nobody uses at home."
+    }
+  ]
+}
