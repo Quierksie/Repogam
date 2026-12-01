@@ -1,5 +1,7 @@
 # Repogam
 
+<img src="logo.svg" width="96" alt="Repogam logo">
+
 Your own Windows setup tool: debloat, trim startup, install apps, and set your looks.
 
 ## Run it
