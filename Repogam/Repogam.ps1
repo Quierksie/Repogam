@@ -341,7 +341,7 @@ function Test-LookState($look) {
         <DrawingGroup>
           <GeometryDrawing Brush="#FFD23F">
             <GeometryDrawing.Pen><Pen Brush="#1F1F1F" Thickness="10"/></GeometryDrawing.Pen>
-            <GeometryDrawing.Geometry><EllipseGeometry Center="128,128" RadiusX="118" RadiusY="118"/></GeometryDrawing.Geometry>
+            <GeometryDrawing.Geometry><CombinedGeometry GeometryCombineMode="Exclude"><CombinedGeometry.Geometry1><EllipseGeometry Center="128,128" RadiusX="118" RadiusY="118"/></CombinedGeometry.Geometry1><CombinedGeometry.Geometry2><GeometryGroup FillRule="Nonzero"><EllipseGeometry Center="226,30" RadiusX="44" RadiusY="44"/><EllipseGeometry Center="252,74" RadiusX="30" RadiusY="30"/><EllipseGeometry Center="194,6" RadiusX="30" RadiusY="30"/></GeometryGroup></CombinedGeometry.Geometry2></CombinedGeometry></GeometryDrawing.Geometry>
           </GeometryDrawing>
           <GeometryDrawing Brush="#1F1F1F">
             <GeometryDrawing.Geometry><EllipseGeometry Center="92,100" RadiusX="13" RadiusY="20"/></GeometryDrawing.Geometry>
