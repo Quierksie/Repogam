@@ -21,7 +21,7 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 
-$Version     = '1.1.4'      # keep in sync with version.txt
+$Version     = '1.1.5'      # keep in sync with version.txt
 $Root        = $PSScriptRoot
 $DataDir     = Join-Path $Root 'data'      # comes with Repogam, replaced on update
 $MyDir       = Join-Path $Root 'my'        # YOUR additions, never touched by updates
@@ -587,7 +587,7 @@ $script:AppBoxes = New-Object System.Collections.ArrayList
 foreach ($cat in $AppData.categories) {
     Add-Header $AppPanel $cat.name
     foreach ($app in $cat.apps) {
-        $cb = New-OptionRow $AppPanel $app.name $app.description $app ''
+        $cb = New-OptionRow $AppPanel $app.name $app.description $app $(if ($app.url) { 'WEBSITE' } else { '' }) ([string]$app.breaks)
         [void]$script:AppBoxes.Add($cb)
     }
 }
@@ -686,13 +686,20 @@ function Start-WingetWindow([string[]]$lines, [string]$title) {
 (Find 'BtnInstall').Add_Click({
     $sel = @($script:AppBoxes | Where-Object { $_.IsChecked })
     if ($sel.Count -eq 0) { Write-Log 'No apps selected.'; return }
-    $lines = foreach ($cb in $sel) {
+    # Apps that aren't in winget have a "url": open their official page instead.
+    foreach ($cb in @($sel | Where-Object { $_.Tag.url })) {
+        Start-Process $cb.Tag.url
+        Write-Log "Opened $($cb.Tag.name)'s website ($($cb.Tag.url)). It isn't in winget, so install it from there."
+    }
+    $wg = @($sel | Where-Object { $_.Tag.id })
+    if ($wg.Count -eq 0) { return }
+    $lines = foreach ($cb in $wg) {
         $id = $cb.Tag.id
         "Write-Host '==> Installing $($cb.Tag.name) ($id)' -ForegroundColor Cyan"
         "winget install --id '$id' -e --accept-package-agreements --accept-source-agreements"
     }
     Start-WingetWindow $lines 'Repogam - installing apps'
-    Write-Log "Installing $($sel.Count) app(s) in a separate window so you can watch."
+    Write-Log "Installing $($wg.Count) app(s) in a separate window so you can watch."
 })
 (Find 'BtnUpgradeAll').Add_Click({
     Start-WingetWindow @("winget upgrade --all --accept-package-agreements --accept-source-agreements") 'Repogam - updating apps'
@@ -739,7 +746,7 @@ function Start-WingetWindow([string[]]$lines, [string]$title) {
     foreach ($cb in $script:LookBoxes) { $looks[$cb.Tag.id] = [bool]$cb.IsChecked }
     $prof = [ordered]@{
         tweaks = @($script:TweakBoxes | Where-Object { $_.IsChecked } | ForEach-Object { $_.Tag.id })
-        apps   = @($script:AppBoxes   | Where-Object { $_.IsChecked } | ForEach-Object { $_.Tag.id })
+        apps   = @($script:AppBoxes   | Where-Object { $_.IsChecked } | ForEach-Object { "$($_.Tag.id)$($_.Tag.url)" })
         looks  = $looks
     }
     $prof | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $dlg.FileName -Encoding UTF8
@@ -754,7 +761,7 @@ function Start-WingetWindow([string[]]$lines, [string]$title) {
     try { $p = Get-Content -LiteralPath $dlg.FileName -Raw -Encoding UTF8 | ConvertFrom-Json }
     catch { Write-Log "Couldn't read that profile: $($_.Exception.Message)"; return }
     foreach ($cb in $script:TweakBoxes) { $cb.IsChecked = (@($p.tweaks) -contains $cb.Tag.id) }
-    foreach ($cb in $script:AppBoxes)   { $cb.IsChecked = (@($p.apps)   -contains $cb.Tag.id) }
+    foreach ($cb in $script:AppBoxes)   { $cb.IsChecked = (@($p.apps)   -contains "$($cb.Tag.id)$($cb.Tag.url)") }
     foreach ($cb in $script:LookBoxes) {
         $v = $p.looks.($cb.Tag.id)
         if ($null -ne $v) { $cb.IsChecked = [bool]$v }
