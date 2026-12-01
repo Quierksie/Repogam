@@ -21,7 +21,7 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 
-$Version     = '1.1.0'      # keep in sync with version.txt
+$Version     = '1.1.1'      # keep in sync with version.txt
 $Root        = $PSScriptRoot
 $DataDir     = Join-Path $Root 'data'      # comes with Repogam, replaced on update
 $MyDir       = Join-Path $Root 'my'        # YOUR additions, never touched by updates
@@ -336,6 +336,25 @@ function Test-LookState($look) {
         Title="Repogam" Width="1000" Height="780" MinWidth="720" MinHeight="540"
         WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="13" Background="#F5F5F3">
   <Window.Resources>
+    <DrawingImage x:Key="Logo">
+      <DrawingImage.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Brush="#FFD23F">
+            <GeometryDrawing.Pen><Pen Brush="#1F1F1F" Thickness="10"/></GeometryDrawing.Pen>
+            <GeometryDrawing.Geometry><EllipseGeometry Center="128,128" RadiusX="118" RadiusY="118"/></GeometryDrawing.Geometry>
+          </GeometryDrawing>
+          <GeometryDrawing Brush="#1F1F1F">
+            <GeometryDrawing.Geometry><EllipseGeometry Center="92,100" RadiusX="13" RadiusY="20"/></GeometryDrawing.Geometry>
+          </GeometryDrawing>
+          <GeometryDrawing Brush="#1F1F1F">
+            <GeometryDrawing.Geometry><EllipseGeometry Center="164,100" RadiusX="13" RadiusY="20"/></GeometryDrawing.Geometry>
+          </GeometryDrawing>
+          <GeometryDrawing Geometry="M72,150 Q128,210 184,150">
+            <GeometryDrawing.Pen><Pen Brush="#1F1F1F" Thickness="12" StartLineCap="Round" EndLineCap="Round"/></GeometryDrawing.Pen>
+          </GeometryDrawing>
+        </DrawingGroup>
+      </DrawingImage.Drawing>
+    </DrawingImage>
     <Style TargetType="Button">
       <Setter Property="Padding" Value="14,6"/>
       <Setter Property="Margin" Value="0,0,8,0"/>
@@ -357,6 +376,7 @@ function Test-LookState($look) {
         <Button x:Name="BtnSaveProfile" Content="Save profile"/>
         <Button x:Name="BtnLoadProfile" Content="Load profile" Margin="0"/>
       </StackPanel>
+      <Image Source="{StaticResource Logo}" Width="44" Height="44" Margin="0,0,12,0" VerticalAlignment="Center"/>
       <StackPanel>
         <TextBlock x:Name="TitleText" Text="Repogam" FontSize="26" FontWeight="SemiBold"/>
         <TextBlock Text="Nothing changes until you press an Apply button. Everything it does shows up in the log below." Foreground="#555555"/>
@@ -711,6 +731,7 @@ function Start-WingetWindow([string[]]$lines, [string]$title) {
 # 8. Go
 # ---------------------------------------------------------------------------
 $script:Window.Title = "Repogam $Version"
+$script:Window.Icon = $script:Window.Resources['Logo']
 (Find 'TitleText').Text = "Repogam $Version"
 (Find 'BtnUpdate').Add_Click({ Invoke-UpdateCheck $false })
 $script:Window.Add_ContentRendered({ Invoke-UpdateCheck $true })
