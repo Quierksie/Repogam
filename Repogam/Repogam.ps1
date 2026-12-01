@@ -21,7 +21,7 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 
-$Version     = '1.1.2'      # keep in sync with version.txt
+$Version     = '1.1.3'      # keep in sync with version.txt
 $Root        = $PSScriptRoot
 $DataDir     = Join-Path $Root 'data'      # comes with Repogam, replaced on update
 $MyDir       = Join-Path $Root 'my'        # YOUR additions, never touched by updates
@@ -524,23 +524,31 @@ function New-OptionRow($panel, [string]$title, [string]$desc, $tag, [string]$bad
     $cb.Content = $sp
     [void]$panel.Children.Add($cb)
 
-    # "What stops working": hidden in a drop-down, and shown when you hover the option.
+    # "What stops working": a small arrow. Hover it to see the label, click it to read the details.
     if ($breaks) {
-        $cb.ToolTip = "What stops working: $breaks"
-        $exp = New-Object System.Windows.Controls.Expander
-        $exp.Margin = New-Object System.Windows.Thickness(20, 0, 0, 0)
+        $arrow = [string][char]0x25B8
         $hdr = New-Object System.Windows.Controls.TextBlock
-        $hdr.Text = 'What stops working'
+        $hdr.Text = $arrow
         $hdr.FontSize = 12
-        $hdr.Foreground = $OrangeBrush
-        $exp.Header = $hdr
+        $hdr.Foreground = $GrayBrush
+        $hdr.Cursor = [System.Windows.Input.Cursors]::Hand
+        $hdr.Margin = New-Object System.Windows.Thickness(22, 0, 0, 0)
+        $hdr.HorizontalAlignment = 'Left'
         $body = New-Object System.Windows.Controls.TextBlock
         $body.Text = $breaks
         $body.TextWrapping = 'Wrap'
         $body.Foreground = $OrangeBrush
+        $body.Cursor = [System.Windows.Input.Cursors]::Hand
         $body.Margin = New-Object System.Windows.Thickness(22, 0, 0, 4)
-        $exp.Content = $body
-        [void]$panel.Children.Add($exp)
+        $body.Visibility = 'Collapsed'
+        $hdr.Tag = $body
+        $body.Tag = $hdr
+        $hdr.Add_MouseEnter({ param($s, $e) $s.Text = ([string][char]0x25B8) + ' What stops working'; $s.Foreground = $OrangeBrush })
+        $hdr.Add_MouseLeave({ param($s, $e) $s.Text = [string][char]0x25B8; $s.Foreground = $GrayBrush })
+        $hdr.Add_MouseLeftButtonUp({ param($s, $e) $s.Visibility = 'Collapsed'; $s.Tag.Visibility = 'Visible' })
+        $body.Add_MouseLeftButtonUp({ param($s, $e) $s.Visibility = 'Collapsed'; $h = $s.Tag; $h.Text = [string][char]0x25B8; $h.Foreground = $GrayBrush; $h.Visibility = 'Visible' })
+        [void]$panel.Children.Add($hdr)
+        [void]$panel.Children.Add($body)
     }
     return $cb
 }
