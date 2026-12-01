@@ -21,7 +21,7 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 
-$Version     = '1.1.1'      # keep in sync with version.txt
+$Version     = '1.1.2'      # keep in sync with version.txt
 $Root        = $PSScriptRoot
 $DataDir     = Join-Path $Root 'data'      # comes with Repogam, replaced on update
 $MyDir       = Join-Path $Root 'my'        # YOUR additions, never touched by updates
@@ -336,12 +336,36 @@ function Test-LookState($look) {
         Title="Repogam" Width="1000" Height="780" MinWidth="720" MinHeight="540"
         WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" FontSize="13" Background="#F5F5F3">
   <Window.Resources>
+    <CombinedGeometry x:Key="FaceShape" GeometryCombineMode="Exclude">
+      <CombinedGeometry.Geometry1><EllipseGeometry Center="128,128" RadiusX="118" RadiusY="118"/></CombinedGeometry.Geometry1>
+      <CombinedGeometry.Geometry2>
+        <GeometryGroup FillRule="Nonzero">
+          <EllipseGeometry Center="226,30" RadiusX="44" RadiusY="44"/>
+          <EllipseGeometry Center="252,74" RadiusX="30" RadiusY="30"/>
+          <EllipseGeometry Center="194,6" RadiusX="30" RadiusY="30"/>
+        </GeometryGroup>
+      </CombinedGeometry.Geometry2>
+    </CombinedGeometry>
     <DrawingImage x:Key="Logo">
       <DrawingImage.Drawing>
         <DrawingGroup>
-          <GeometryDrawing Brush="#FFD23F">
-            <GeometryDrawing.Pen><Pen Brush="#1F1F1F" Thickness="10"/></GeometryDrawing.Pen>
-            <GeometryDrawing.Geometry><CombinedGeometry GeometryCombineMode="Exclude"><CombinedGeometry.Geometry1><EllipseGeometry Center="128,128" RadiusX="118" RadiusY="118"/></CombinedGeometry.Geometry1><CombinedGeometry.Geometry2><GeometryGroup FillRule="Nonzero"><EllipseGeometry Center="226,30" RadiusX="44" RadiusY="44"/><EllipseGeometry Center="252,74" RadiusX="30" RadiusY="30"/><EllipseGeometry Center="194,6" RadiusX="30" RadiusY="30"/></GeometryGroup></CombinedGeometry.Geometry2></CombinedGeometry></GeometryDrawing.Geometry>
+          <GeometryDrawing Brush="#FFD23F" Geometry="{StaticResource FaceShape}"/>
+          <DrawingGroup ClipGeometry="{StaticResource FaceShape}">
+            <GeometryDrawing>
+              <GeometryDrawing.Pen><Pen Brush="#C81D25" Thickness="16"/></GeometryDrawing.Pen>
+              <GeometryDrawing.Geometry>
+                <GeometryGroup>
+                  <EllipseGeometry Center="226,30" RadiusX="44" RadiusY="44"/>
+                  <EllipseGeometry Center="252,74" RadiusX="30" RadiusY="30"/>
+                  <EllipseGeometry Center="194,6" RadiusX="30" RadiusY="30"/>
+                </GeometryGroup>
+              </GeometryDrawing.Geometry>
+            </GeometryDrawing>
+          </DrawingGroup>
+          <GeometryDrawing Brush="#C81D25" Geometry="M203.8,62 L203.8,92 A6,6 0 1 0 210.2,92 L210.2,62 Z"/>
+          <GeometryDrawing Brush="#C81D25" Geometry="M226.4,88 L226.4,109 A5,5 0 1 0 231.6,109 L231.6,88 Z"/>
+          <GeometryDrawing Geometry="{StaticResource FaceShape}">
+            <GeometryDrawing.Pen><Pen Brush="#1F1F1F" Thickness="10" LineJoin="Round"/></GeometryDrawing.Pen>
           </GeometryDrawing>
           <GeometryDrawing Brush="#1F1F1F">
             <GeometryDrawing.Geometry><EllipseGeometry Center="92,100" RadiusX="13" RadiusY="20"/></GeometryDrawing.Geometry>
