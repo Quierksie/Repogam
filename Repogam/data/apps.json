@@ -20,6 +20,41 @@
       ]
     },
     {
+      "name": "Debloat & privacy tools",
+      "apps": [
+        { "id": "OO-Software.ShutUp10", "name": "O&O ShutUp10++", "description": "Hundreds of privacy switches (telemetry, Copilot, ads, tracking), each rated green/yellow/red for how safe it is to change. Portable, and everything can be switched back." },
+        { "id": "OO-Software.AppBuster", "name": "O&O AppBuster", "description": "Lists every built-in Windows app, including hidden ones, and removes the ones you tick. Can reinstall them later." },
+        { "id": "undergroundwires.privacy.sexy", "name": "privacy.sexy", "description": "Open-source tweak picker: tick privacy/debloat options, read exactly what each one does, then run it. Also generates an undo script." },
+        { "id": "TeamSophia.SophiaScript", "name": "Sophia Script", "description": "Big PowerShell script with 150+ documented tweaks. You choose what runs by editing a preset file. Best if you like reading code." },
+        { "id": "memstechtips.Winhance", "name": "Winhance", "description": "Point-and-click app for removing bloat, privacy settings, power plans and UI tweaks, with ready-made presets." },
+        { "id": "flick9000.WinScript", "name": "WinScript", "description": "Pick debloat, privacy and performance options in a clean app; it writes a script you can review before running." },
+        { "id": "WPD.WPD", "name": "WPD", "description": "Privacy dashboard: flip telemetry policies, block Microsoft tracking servers in the firewall, and remove built-in apps. Portable." },
+        { "id": "SaferNetworking.SpybotAntiBeacon", "name": "Spybot Anti-Beacon", "description": "One-click blocker for Windows and Office telemetry. Very simple, few options." },
+        { "id": "winaero.tweaker", "name": "Winaero Tweaker", "description": "Hundreds of hidden Windows settings (looks, menus, behavior, telemetry) in one app, each with a short explanation." },
+        { "id": "Nlitesoft.NTLite", "name": "NTLite", "description": "Edits a Windows ISO before you install it: remove components, add drivers and updates, preset settings. The free version covers most debloating." },
+        { "id": "Klocman.BulkCrapUninstaller", "name": "Bulk Crap Uninstaller", "description": "Uninstalls many programs at once, including stubborn ones, then cleans up leftovers and finds orphaned junk. Open source." },
+        { "id": "RevoUninstaller.RevoUninstaller", "name": "Revo Uninstaller", "description": "Runs a program's uninstaller, then scans for the files and registry entries it left behind." },
+        { "id": "HiBitSoftware.HiBitUninstaller", "name": "HiBit Uninstaller", "description": "Uninstaller plus startup manager, junk cleaner and Store-app remover in one portable tool." },
+        { "id": "GeekUninstaller.GeekUninstaller", "name": "Geek Uninstaller", "description": "Tiny portable uninstaller that can force-remove broken programs and clean their leftovers." },
+        { "id": "BleachBit.BleachBit", "name": "BleachBit", "description": "Open-source cleaner that deletes caches, temp files and logs to free space. Like CCleaner without the ads and bundled junk." },
+        { "id": "Henry++.simplewall", "name": "simplewall", "description": "Lightweight firewall that blocks everything by default, so you choose which apps get internet. Can block Windows telemetry too.", "breaks": "Until you allow them, apps (including games and launchers) can't reach the internet." },
+        { "id": "Safing.Portmaster", "name": "Portmaster", "description": "Free privacy firewall: shows every connection each app makes and blocks trackers and ads system-wide.", "breaks": "Its filtering can trip up some online games, VPNs or anti-cheats until you add exceptions." },
+        { "id": "Microsoft.Sysinternals.ProcessExplorer", "name": "Process Explorer", "description": "Microsoft's advanced Task Manager: shows what every process really is, what started it and what it has loaded." },
+        { "url": "https://github.com/ChrisTitusTech/winutil", "name": "Chris Titus WinUtil", "description": "Installs apps, applies debloat tweaks and controls updates from one window; also builds slim ISOs (MicroWin). Started with a PowerShell command from its page." },
+        { "url": "https://github.com/Raphire/Win11Debloat", "name": "Win11Debloat", "description": "Popular one-command script that removes bloat apps and turns off telemetry, Bing, Copilot and ads. Has a guided mode." },
+        { "url": "https://github.com/hellzerg/optimizer", "name": "Optimizer", "description": "Portable app with toggles for telemetry, services, startup items and built-in apps.", "breaks": "Some toggles turn off Defender, Windows Update or the Store. Read each one before ticking it." },
+        { "url": "https://github.com/builtbybel", "name": "Builtbybel tools (Winpilot)", "description": "Guided Windows 11 cleanup apps (Winpilot, formerly BloatyNosy / ThisIsWin11) that walk you through settings and app removal." },
+        { "url": "https://github.com/ntdevlabs/tiny11builder", "name": "tiny11builder", "description": "Script that turns the official Windows 11 ISO into a much smaller one. The 'core' version strips far more.", "breaks": "The 'core' version removes Defender and the ability to install updates. Use the normal version for a daily PC." },
+        { "url": "https://github.com/Chuyu-Team/Dism-Multi-language", "name": "Dism++", "description": "Visual front end for Windows' DISM: clean the component store, remove old updates and features, edit Windows images. No longer updated often." },
+        { "url": "https://privazer.com", "name": "PrivaZer", "description": "Deep cleaner for usage traces: history, temp files, leftover data in free space." },
+        { "url": "https://pcmanager.microsoft.com", "name": "Microsoft PC Manager", "description": "Microsoft's own cleanup app: frees disk space, manages startup apps and clears memory. May not be available in every country." },
+        { "url": "https://github.com/Sycnex/Windows10Debloater", "name": "Windows10Debloater", "description": "Older debloat script, mainly for Windows 10. Simple, but not kept up to date for Windows 11." },
+        { "url": "https://ameliorated.io", "name": "AME Wizard", "description": "Applies 'playbooks' (like AtlasOS and ReviOS) that heavily rework Windows in one go.", "breaks": "Playbooks make deep changes that are hard to undo. Meant for a fresh install." },
+        { "url": "https://atlasos.net", "name": "AtlasOS", "description": "Playbook that strips Windows down for gaming performance, applied with AME Wizard on a fresh install.", "breaks": "Turns off Defender and other features; some anti-cheats, apps and updates can break. Hard to undo without reinstalling Windows." },
+        { "url": "https://revi.cc", "name": "ReviOS", "description": "Lighter playbook than AtlasOS that keeps more features, applied with AME Wizard on a fresh install.", "breaks": "Deep changes that are hard to undo; some apps or features may stop working." }
+      ]
+    },
+    {
       "name": "Tools",
       "apps": [
         { "id": "Microsoft.Sysinternals.Autoruns", "name": "Autoruns", "description": "Shows EVERYTHING that starts with Windows. Best tool for boot debloat." },
