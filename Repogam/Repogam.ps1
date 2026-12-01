@@ -212,7 +212,8 @@ function Restart-Explorer {
 
 # ---------------------------------------------------------------------------
 # 3b. Self-update from GitHub
-#     update.json -> { "repo": "yourname/Repogam", "branch": "main", "checkOnStart": true }
+#     update.json -> { "repo": "yourname/Repogam", "branch": "main", "path": "", "checkOnStart": true }
+#     "path" = the folder inside the repo that holds Repogam.ps1 ("" if it's at the top).
 #     Repogam compares version.txt on GitHub with $Version, downloads the repo
 #     and copies it over this folder, keeping everything in $KeepOnUpdate.
 # ---------------------------------------------------------------------------
@@ -259,7 +260,7 @@ function Invoke-UpdateCheck([bool]$Automatic) {
     $branch = if ($cfg.branch) { $cfg.branch } else { 'main' }
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     try {
-        $url = "https://raw.githubusercontent.com/$($cfg.repo)/$branch/version.txt?t=" + [DateTime]::UtcNow.Ticks
+        $url = "https://raw.githubusercontent.com/$($cfg.repo)/$branch/$(if ($cfg.path) { $cfg.path.Trim('/') + '/' })version.txt?t=" + [DateTime]::UtcNow.Ticks
         $remote = ([string](Invoke-WebRequest -UseBasicParsing -Uri $url -TimeoutSec 10).Content).Trim()
         $isNewer = [version]$remote -gt [version]$Version
     } catch {
