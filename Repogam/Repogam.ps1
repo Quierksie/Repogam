@@ -21,7 +21,7 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 
-$Version     = '1.1.3'      # keep in sync with version.txt
+$Version     = '1.1.4'      # keep in sync with version.txt
 $Root        = $PSScriptRoot
 $DataDir     = Join-Path $Root 'data'      # comes with Repogam, replaced on update
 $MyDir       = Join-Path $Root 'my'        # YOUR additions, never touched by updates
@@ -260,8 +260,11 @@ function Invoke-UpdateCheck([bool]$Automatic) {
     $branch = if ($cfg.branch) { $cfg.branch } else { 'main' }
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
     try {
-        $url = "https://raw.githubusercontent.com/$($cfg.repo)/$branch/$(if ($cfg.path) { $cfg.path.Trim('/') + '/' })version.txt?t=" + [DateTime]::UtcNow.Ticks
-        $remote = ([string](Invoke-WebRequest -UseBasicParsing -Uri $url -TimeoutSec 10).Content).Trim()
+        # GitHub's API (not raw.githubusercontent.com, which can serve a 5-minute-old copy)
+        $url = "https://api.github.com/repos/$($cfg.repo)/contents/$(if ($cfg.path) { $cfg.path.Trim('/') + '/' })version.txt?ref=$branch"
+        $body = (Invoke-WebRequest -UseBasicParsing -Uri $url -Headers @{ 'Accept' = 'application/vnd.github.raw'; 'User-Agent' = 'Repogam' } -TimeoutSec 10).Content
+        if ($body -is [byte[]]) { $body = [Text.Encoding]::UTF8.GetString($body) }
+        $remote = ([string]$body).Trim()
         $isNewer = [version]$remote -gt [version]$Version
     } catch {
         Write-Log "Updates: couldn't check right now ($($_.Exception.Message))"
