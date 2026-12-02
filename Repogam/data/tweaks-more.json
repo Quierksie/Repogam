@@ -1,0 +1,142 @@
+{
+  "_help": "More tweaks, merged with tweaks.json. Same format.",
+  "tweaks": [
+    { "id": "activity-history", "category": "Privacy", "level": "safe", "name": "Turn off activity history", "description": "Windows stops recording which apps, files and sites you open.", "breaks": "'Pick up where you left off' between devices goes away.", "actions": [
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "name": "EnableActivityFeed", "kind": "DWord", "value": 0 },
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "name": "PublishUserActivities", "kind": "DWord", "value": 0 },
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "name": "UploadUserActivities", "kind": "DWord", "value": 0 } ] },
+    { "id": "tailored", "category": "Privacy", "level": "safe", "name": "Turn off 'tailored experiences'", "description": "Microsoft stops using your diagnostic data to pick tips and offers for you.", "breaks": "Nothing you'd notice.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\CloudContent", "name": "DisableTailoredExperiencesWithDiagnosticData", "kind": "DWord", "value": 1 },
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy", "name": "TailoredExperiencesWithDiagnosticDataEnabled", "kind": "DWord", "value": 0, "undoValue": 1 } ] },
+    { "id": "feedback-prompts", "category": "Privacy", "level": "safe", "name": "Stop feedback pop-ups", "description": "No more 'how likely are you to recommend Windows?' prompts.", "breaks": "Nothing else.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Siuf\\Rules", "name": "NumberOfSIUFInPeriod", "kind": "DWord", "value": 0 },
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection", "name": "DoNotShowFeedbackNotifications", "kind": "DWord", "value": 1 } ] },
+    { "id": "inking-typing", "category": "Privacy", "level": "safe", "name": "Stop collecting typing and handwriting", "description": "Windows stops sending what you type and write to build your personal dictionary and 'typing insights'.", "breaks": "Typing and handwriting suggestions get more generic.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\InputPersonalization", "name": "RestrictImplicitInkCollection", "kind": "DWord", "value": 1, "undoValue": 0 },
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\InputPersonalization", "name": "RestrictImplicitTextCollection", "kind": "DWord", "value": 1, "undoValue": 0 },
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore", "name": "HarvestContacts", "kind": "DWord", "value": 0, "undoValue": 1 },
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Personalization\\Settings", "name": "AcceptedPrivacyPolicy", "kind": "DWord", "value": 0, "undoValue": 1 },
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\input\\Settings", "name": "InsightsEnabled", "kind": "DWord", "value": 0, "undoValue": 1 } ] },
+    { "id": "online-speech", "category": "Privacy", "level": "safe", "name": "Turn off online speech recognition", "description": "Your voice isn't sent to Microsoft's servers.", "breaks": "Voice typing (Win+H) and other cloud voice features stop working.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy", "name": "HasAccepted", "kind": "DWord", "value": 0, "undoValue": 1 } ] },
+    { "id": "error-reporting", "category": "Privacy", "level": "safe", "name": "Turn off error reporting", "description": "Crash reports aren't sent to Microsoft, and the reporting service stops running.", "breaks": "The 'check for a solution' step after an app crashes is gone.", "actions": [
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Error Reporting", "name": "Disabled", "kind": "DWord", "value": 1 },
+      { "type": "service", "name": "WerSvc", "startup": "Disabled", "undoStartup": "Manual" },
+      { "type": "task", "taskPath": "\\Microsoft\\Windows\\Windows Error Reporting\\", "taskName": "QueueReporting" } ] },
+    { "id": "app-tracking", "category": "Privacy", "level": "safe", "name": "Stop tracking which apps you open", "description": "Windows stops counting app launches.", "breaks": "Start no longer shows a 'most used' apps list.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "Start_TrackProgs", "kind": "DWord", "value": 0, "undoValue": 1 } ] },
+    { "id": "language-list", "category": "Privacy", "level": "safe", "name": "Hide your language list from websites", "description": "Websites can't read the list of languages set up in Windows.", "breaks": "Nothing; sites use your browser's language setting instead.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Control Panel\\International\\User Profile", "name": "HttpAcceptLanguageOptOut", "kind": "DWord", "value": 1 } ] },
+    { "id": "cloud-clipboard", "category": "Privacy", "level": "safe", "name": "Stop syncing the clipboard to the cloud", "description": "What you copy stays on this PC.", "breaks": "Clipboard no longer syncs between your devices. Clipboard history (Win+V) still works here.", "actions": [
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "name": "AllowCrossDeviceClipboard", "kind": "DWord", "value": 0 } ] },
+    { "id": "explorer-recent", "category": "Privacy", "level": "safe", "name": "Hide recent files in File Explorer", "description": "File Explorer Home stops listing files and folders you recently used.", "breaks": "No recent files or frequent folders in Explorer. Pinned folders still show.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer", "name": "ShowRecent", "kind": "DWord", "value": 0, "undoValue": 1 },
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer", "name": "ShowFrequent", "kind": "DWord", "value": 0, "undoValue": 1 } ] },
+    { "id": "location", "category": "Privacy", "level": "advanced", "name": "Turn off location", "description": "No app, including Windows, can get your location.", "breaks": "Weather, maps, Find my device and automatic time zone stop working.", "actions": [
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\LocationAndSensors", "name": "DisableLocation", "kind": "DWord", "value": 1 } ] },
+    { "id": "find-my-device", "category": "Privacy", "level": "advanced", "name": "Turn off Find my device", "description": "This PC stops reporting its location to your Microsoft account.", "breaks": "You can't locate or lock this PC online if it's lost or stolen.", "actions": [
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\FindMyDevice", "name": "AllowFindMyDevice", "kind": "DWord", "value": 0 } ] },
+
+    { "id": "lockscreen-tips", "category": "Ads & nags", "level": "safe", "name": "No tips or 'fun facts' on the lock screen", "description": "Removes the text ads and trivia layered on the lock screen.", "breaks": "Nothing; Spotlight pictures still work.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "RotatingLockScreenOverlayEnabled", "kind": "DWord", "value": 0, "undoValue": 1 },
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-338387Enabled", "kind": "DWord", "value": 0, "undoValue": 1 } ] },
+    { "id": "setup-nags", "category": "Ads & nags", "level": "safe", "name": "No 'finish setting up your device' screens", "description": "Stops the full-screen nags after updates that push Microsoft 365, OneDrive and Game Pass.", "breaks": "Nothing.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement", "name": "ScoobeSystemSettingEnabled", "kind": "DWord", "value": 0, "undoValue": 1 },
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-310093Enabled", "kind": "DWord", "value": 0, "undoValue": 1 } ] },
+    { "id": "explorer-ads", "category": "Ads & nags", "level": "safe", "name": "No ads in File Explorer", "description": "Removes OneDrive and Microsoft 365 promos inside File Explorer.", "breaks": "Nothing.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "ShowSyncProviderNotifications", "kind": "DWord", "value": 0, "undoValue": 1 } ] },
+    { "id": "start-account-nags", "category": "Ads & nags", "level": "safe", "name": "No account nags in Start", "description": "Removes 'back up your PC' and Microsoft account reminders from the Start menu.", "breaks": "Nothing.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "Start_AccountNotifications", "kind": "DWord", "value": 0, "undoValue": 1 } ] },
+    { "id": "suggested-toasts", "category": "Ads & nags", "level": "safe", "name": "No 'suggested' notifications", "description": "Stops Windows' own suggestion notifications (like 'try this feature').", "breaks": "Nothing; normal app notifications still show.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Windows.SystemToast.Suggested", "name": "Enabled", "kind": "DWord", "value": 0 } ] },
+
+    { "id": "copilot-extras", "category": "AI & web", "level": "safe", "name": "Remove the Copilot button and Click to Do", "description": "Hides Copilot from the taskbar and turns off Click to Do (AI actions on screen, Copilot+ PCs).", "breaks": "No Copilot button; Click to Do stops working.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "ShowCopilotButton", "kind": "DWord", "value": 0, "undoValue": 1 },
+      { "type": "registry", "path": "HKCU:\\Software\\Policies\\Microsoft\\Windows\\WindowsAI", "name": "DisableClickToDo", "kind": "DWord", "value": 1 } ] },
+    { "id": "search-cloud", "category": "AI & web", "level": "safe", "name": "Keep Windows Search on your PC", "description": "Search stops pulling in web, OneDrive and Outlook results, and Cortana is off.", "breaks": "No web or cloud results in search. Your PC's apps, files and settings still show.", "actions": [
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search", "name": "AllowCloudSearch", "kind": "DWord", "value": 0 },
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search", "name": "ConnectedSearchUseWeb", "kind": "DWord", "value": 0 },
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search", "name": "DisableWebSearch", "kind": "DWord", "value": 1 },
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search", "name": "AllowCortana", "kind": "DWord", "value": 0 } ] },
+    { "id": "edge-background", "category": "AI & web", "level": "safe", "name": "Stop Edge running in the background", "description": "Turns off Edge's 'startup boost' and background mode, so it doesn't load with Windows or stay running after you close it.", "breaks": "Edge opens a little slower, and its extensions and notifications don't run while it's closed. Edge will say it's 'managed by your organization' (that's just how Windows shows these settings).", "actions": [
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "StartupBoostEnabled", "kind": "DWord", "value": 0 },
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "BackgroundModeEnabled", "kind": "DWord", "value": 0 } ] },
+    { "id": "edge-sidebar", "category": "AI & web", "level": "safe", "name": "Remove Edge's sidebar (Copilot in Edge)", "description": "Hides the sidebar on the right of Edge, including its Copilot button.", "breaks": "No sidebar or Copilot in Edge. Edge will say it's 'managed by your organization'.", "actions": [
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "HubsSidebarEnabled", "kind": "DWord", "value": 0 } ] },
+
+    { "id": "promo-apps", "category": "Apps", "level": "safe", "name": "Remove preinstalled promo apps", "description": "Uninstalls sponsored apps PC makers and Microsoft add: Candy Crush, TikTok, Instagram, Facebook, LinkedIn, Disney+, Prime Video, Photoshop Express, X/Twitter. Spotify and Netflix are left alone.", "breaks": "Those apps are gone. Reinstall any of them from the Store if you want it.", "actions": [
+      { "type": "appx", "name": "king.com.*" },
+      { "type": "appx", "name": "BytedancePte.Ltd.TikTok" },
+      { "type": "appx", "name": "Facebook.Instagram*" },
+      { "type": "appx", "name": "Facebook.Facebook*" },
+      { "type": "appx", "name": "7EE7776C.LinkedInforWindows" },
+      { "type": "appx", "name": "Disney.*" },
+      { "type": "appx", "name": "AmazonVideo.PrimeVideo" },
+      { "type": "appx", "name": "AdobeSystemsIncorporated.AdobePhotoshopExpress" },
+      { "type": "appx", "name": "9E2F88E3.Twitter" } ] },
+    { "id": "old-ms-apps", "category": "Apps", "level": "safe", "name": "Remove old and unused Microsoft apps", "description": "Uninstalls Movies & TV, old Mail & Calendar, People, Skype, Paint 3D, 3D Viewer, Print 3D, Mixed Reality Portal, Wallet, Messaging, Money, Sports, News, Dev Home and Family.", "breaks": "Those apps are gone. Mixed Reality Portal is only needed for old Windows Mixed Reality headsets (not Quest or Steam VR headsets).", "actions": [
+      { "type": "appx", "name": "Microsoft.ZuneVideo" },
+      { "type": "appx", "name": "Microsoft.windowscommunicationsapps" },
+      { "type": "appx", "name": "Microsoft.People" },
+      { "type": "appx", "name": "Microsoft.SkypeApp" },
+      { "type": "appx", "name": "Microsoft.MSPaint" },
+      { "type": "appx", "name": "Microsoft.Microsoft3DViewer" },
+      { "type": "appx", "name": "Microsoft.Print3D" },
+      { "type": "appx", "name": "Microsoft.MixedReality.Portal" },
+      { "type": "appx", "name": "Microsoft.Wallet" },
+      { "type": "appx", "name": "Microsoft.Messaging" },
+      { "type": "appx", "name": "Microsoft.OneConnect" },
+      { "type": "appx", "name": "Microsoft.BingFinance" },
+      { "type": "appx", "name": "Microsoft.BingSports" },
+      { "type": "appx", "name": "Microsoft.News" },
+      { "type": "appx", "name": "Microsoft.Windows.DevHome" },
+      { "type": "appx", "name": "MicrosoftCorporationII.MicrosoftFamily" } ] },
+    { "id": "extra-apps", "category": "Apps", "level": "advanced", "name": "Remove Phone Link, Sticky Notes and other extras", "description": "Uninstalls Phone Link, Sticky Notes, Sound Recorder, Clock and Quick Assist.", "breaks": "No texts/calls from your phone on the PC, no Sticky Notes, no alarms and timers, and no Quick Assist for remote help.", "actions": [
+      { "type": "appx", "name": "Microsoft.YourPhone" },
+      { "type": "appx", "name": "Microsoft.MicrosoftStickyNotes" },
+      { "type": "appx", "name": "Microsoft.WindowsSoundRecorder" },
+      { "type": "appx", "name": "Microsoft.WindowsAlarms" },
+      { "type": "appx", "name": "MicrosoftCorporationII.QuickAssist" } ] },
+
+    { "id": "no-auto-restart", "category": "Updates", "level": "safe", "name": "No surprise restarts for updates", "description": "Windows won't restart on its own to finish updates while you're signed in.", "breaks": "A finished update waits until you restart yourself.", "actions": [
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU", "name": "NoAutoRebootWithLoggedOnUsers", "kind": "DWord", "value": 1 } ] },
+    { "id": "no-driver-updates", "category": "Updates", "level": "advanced", "name": "Stop Windows Update installing drivers", "description": "Windows Update won't replace your drivers (handy if it keeps swapping your graphics driver).", "breaks": "You update graphics and other drivers yourself (e.g. with the NVIDIA app).", "actions": [
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate", "name": "ExcludeWUDriversInQualityUpdate", "kind": "DWord", "value": 1 } ] },
+
+    { "id": "startup-delay", "category": "Performance", "level": "safe", "name": "Launch startup apps right away", "description": "Windows normally waits a few seconds after login before starting your startup apps. This removes the wait.", "breaks": "Nothing.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize", "name": "StartupDelayInMSec", "kind": "DWord", "value": 0 } ] },
+    { "id": "menu-delay", "category": "Performance", "level": "safe", "name": "Faster menus", "description": "Sub-menus open after 0.1 seconds instead of 0.4.", "breaks": "Nothing. Takes effect after you sign out and back in.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Control Panel\\Desktop", "name": "MenuShowDelay", "kind": "String", "value": "100", "undoValue": "400" } ] },
+    { "id": "game-dvr", "category": "Performance", "level": "safe", "name": "Turn off background game recording", "description": "Stops Xbox Game Bar from constantly recording gameplay in the background, which costs some FPS.", "breaks": "Game Bar can't save clips or 'record what happened'. Game Bar itself still opens.", "actions": [
+      { "type": "registry", "path": "HKCU:\\System\\GameConfigStore", "name": "GameDVR_Enabled", "kind": "DWord", "value": 0, "undoValue": 1 },
+      { "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR", "name": "AllowGameDVR", "kind": "DWord", "value": 0 } ] },
+    { "id": "fewer-animations", "category": "Performance", "level": "advanced", "name": "Fewer animations", "description": "Windows and taskbar buttons stop animating when they open, minimize or maximize.", "breaks": "Feels snappier but less smooth. Takes effect after you sign out and back in.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Control Panel\\Desktop\\WindowMetrics", "name": "MinAnimate", "kind": "String", "value": "0", "undoValue": "1" },
+      { "type": "registry", "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "TaskbarAnimations", "kind": "DWord", "value": 0, "undoValue": 1 } ] },
+    { "id": "mouse-accel", "category": "Performance", "level": "advanced", "name": "Turn off mouse acceleration", "description": "Turns off 'Enhance pointer precision', so the cursor moves the same distance no matter how fast you move the mouse. Preferred for games.", "breaks": "The cursor will feel different at first.", "actions": [
+      { "type": "registry", "path": "HKCU:\\Control Panel\\Mouse", "name": "MouseSpeed", "kind": "String", "value": "0", "undoValue": "1" },
+      { "type": "registry", "path": "HKCU:\\Control Panel\\Mouse", "name": "MouseThreshold1", "kind": "String", "value": "0", "undoValue": "6" },
+      { "type": "registry", "path": "HKCU:\\Control Panel\\Mouse", "name": "MouseThreshold2", "kind": "String", "value": "0", "undoValue": "10" } ] },
+    { "id": "high-performance", "category": "Performance", "level": "advanced", "name": "High performance power plan", "description": "Keeps the CPU ready at higher speeds instead of saving power. Undo switches back to Balanced.", "breaks": "Uses more power and runs warmer; worse battery on laptops. Some laptops don't have this plan.", "actions": [
+      { "type": "command", "run": "powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c", "undo": "powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e" } ] },
+    { "id": "sysmain", "category": "Performance", "level": "advanced", "name": "Turn off SysMain (Superfetch)", "description": "Stops Windows preloading your most-used apps into memory in the background.", "breaks": "Apps you use a lot may open a bit slower, mostly on hard drives (little difference on SSDs).", "actions": [
+      { "type": "service", "name": "SysMain", "startup": "Disabled", "undoStartup": "Automatic" } ] },
+
+    { "id": "more-tasks", "category": "Boot & background", "level": "safe", "name": "Turn off more background data tasks", "description": "Disables the disk-diagnostics data collector and the offline-maps update tasks.", "breaks": "Nothing you'd notice.", "actions": [
+      { "type": "task", "taskPath": "\\Microsoft\\Windows\\DiskDiagnostic\\", "taskName": "Microsoft-Windows-DiskDiagnosticDataCollector" },
+      { "type": "task", "taskPath": "\\Microsoft\\Windows\\Maps\\", "taskName": "MapsUpdateTask" },
+      { "type": "task", "taskPath": "\\Microsoft\\Windows\\Maps\\", "taskName": "MapsToastTask" } ] },
+    { "id": "more-services", "category": "Boot & background", "level": "advanced", "name": "Trim more services", "description": "Parental controls and Windows Insider services turn off; link tracking and the program compatibility helper only start when needed.", "breaks": "Microsoft Family parental controls and the Windows Insider program stop working; old-program compatibility pop-ups stop appearing.", "actions": [
+      { "type": "service", "name": "WpcMonSvc", "startup": "Disabled", "undoStartup": "Manual" },
+      { "type": "service", "name": "wisvc", "startup": "Disabled", "undoStartup": "Manual" },
+      { "type": "service", "name": "TrkWks", "startup": "Manual", "undoStartup": "Automatic" },
+      { "type": "service", "name": "PcaSvc", "startup": "Manual", "undoStartup": "Automatic" } ] },
+
+    { "id": "clean-temp", "category": "Cleanup", "level": "safe", "name": "Delete temporary files", "description": "Empties your temp folder and Windows' temp folder. Files that are in use get skipped.", "breaks": "Nothing. Can't be undone, but they're only temporary files.", "actions": [
+      { "type": "command", "run": "del /q /f /s \"%TEMP%\\*\" >nul 2>&1 & del /q /f /s \"%SystemRoot%\\Temp\\*\" >nul 2>&1" } ] },
+    { "id": "clean-do-cache", "category": "Cleanup", "level": "safe", "name": "Clear the update sharing cache", "description": "Deletes the cache Windows keeps for sharing updates with other PCs.", "breaks": "Nothing.", "actions": [
+      { "type": "command", "run": "powershell -NoProfile -Command \"Delete-DeliveryOptimizationCache -Force\"" } ] },
+    { "id": "clean-components", "category": "Cleanup", "level": "advanced", "name": "Clean up old Windows update files", "description": "Removes old copies of Windows components left behind by updates (often several GB).", "breaks": "Takes a few minutes and Repogam looks frozen while it runs. You can't uninstall updates that were already replaced.", "actions": [
+      { "type": "command", "run": "Dism.exe /Online /Cleanup-Image /StartComponentCleanup >nul" } ] }
+  ]
+}
