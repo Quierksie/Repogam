@@ -23,7 +23,8 @@
           "kind": "DWord",
           "value": 1
         }
-      ]
+      ],
+      "category": "Colors & theme"
     },
     {
       "id": "dark-system",
@@ -47,7 +48,8 @@
           "kind": "DWord",
           "value": 1
         }
-      ]
+      ],
+      "category": "Colors & theme"
     },
     {
       "id": "transparency",
@@ -72,7 +74,8 @@
           "value": 0
         }
       ],
-      "breaks": "Turning this off removes the see-through blur (nothing breaks)."
+      "breaks": "Turning this off removes the see-through blur (nothing breaks).",
+      "category": "Colors & theme"
     },
     {
       "id": "accent-taskbar",
@@ -96,7 +99,8 @@
           "kind": "DWord",
           "value": 0
         }
-      ]
+      ],
+      "category": "Colors & theme"
     },
     {
       "id": "taskbar-left",
@@ -120,7 +124,8 @@
           "kind": "DWord",
           "value": 1
         }
-      ]
+      ],
+      "category": "Taskbar"
     },
     {
       "id": "hide-search",
@@ -145,7 +150,8 @@
           "value": 2
         }
       ],
-      "breaks": "No search box on the taskbar. Press Win or Win+S and type to search instead."
+      "breaks": "No search box on the taskbar. Press Win or Win+S and type to search instead.",
+      "category": "Taskbar"
     },
     {
       "id": "hide-taskview",
@@ -170,7 +176,8 @@
           "value": 1
         }
       ],
-      "breaks": "No Task View button. Win+Tab still opens it."
+      "breaks": "No Task View button. Win+Tab still opens it.",
+      "category": "Taskbar"
     },
     {
       "id": "clock-seconds",
@@ -194,7 +201,8 @@
           "kind": "DWord",
           "value": 0
         }
-      ]
+      ],
+      "category": "Taskbar"
     },
     {
       "id": "end-task",
@@ -218,7 +226,8 @@
           "kind": "DWord",
           "value": 0
         }
-      ]
+      ],
+      "category": "Taskbar"
     },
     {
       "id": "start-no-recent",
@@ -257,7 +266,8 @@
           "value": 1
         }
       ],
-      "breaks": "Recent-files lists when you right-click apps on the taskbar (jump lists) also go away."
+      "breaks": "Recent-files lists when you right-click apps on the taskbar (jump lists) also go away.",
+      "category": "Start menu"
     },
     {
       "id": "classic-context",
@@ -279,7 +289,8 @@
           "path": "HKCU:\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}"
         }
       ],
-      "breaks": "Some newer apps only add their right-click options to the new Windows 11 menu, so those options won't show up."
+      "breaks": "Some newer apps only add their right-click options to the new Windows 11 menu, so those options won't show up.",
+      "category": "File Explorer"
     },
     {
       "id": "file-extensions",
@@ -303,7 +314,8 @@
           "kind": "DWord",
           "value": 1
         }
-      ]
+      ],
+      "category": "File Explorer"
     },
     {
       "id": "hidden-files",
@@ -327,7 +339,8 @@
           "kind": "DWord",
           "value": 2
         }
-      ]
+      ],
+      "category": "File Explorer"
     },
     {
       "id": "explorer-thispc",
@@ -350,6 +363,32 @@
           "name": "LaunchTo",
           "kind": "DWord",
           "value": 2
+        }
+      ],
+      "category": "File Explorer"
+    },
+    {
+      "id": "startup-sound",
+      "name": "Play the startup sound",
+      "description": "Plays the Windows sound when the sign-in screen appears.",
+      "defaultOn": true,
+      "category": "Sounds",
+      "on": [
+        {
+          "type": "registry",
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI\\BootAnimation",
+          "name": "DisableStartupSound",
+          "kind": "DWord",
+          "value": 0
+        }
+      ],
+      "off": [
+        {
+          "type": "registry",
+          "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI\\BootAnimation",
+          "name": "DisableStartupSound",
+          "kind": "DWord",
+          "value": 1
         }
       ]
     }
