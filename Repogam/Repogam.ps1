@@ -21,7 +21,7 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 
-$Version     = '1.1.5'      # keep in sync with version.txt
+$Version     = '1.2.0'      # keep in sync with version.txt
 $Root        = $PSScriptRoot
 $DataDir     = Join-Path $Root 'data'      # comes with Repogam, replaced on update
 $MyDir       = Join-Path $Root 'my'        # YOUR additions, never touched by updates
@@ -56,6 +56,24 @@ function Merge-ById($shipped, $mine) {
     $mineIds = @($mine | ForEach-Object { $_.id })
     @(@($shipped | Where-Object { $_ -and ($mineIds -notcontains $_.id) }) + $mine)
 }
+# Extra tweak files shipped with Repogam (data\tweaks-*.json) are merged in too
+foreach ($f in @(Get-ChildItem -LiteralPath $DataDir -Filter 'tweaks-*.json' -ErrorAction SilentlyContinue)) {
+    try { $extra = Get-Content -LiteralPath $f.FullName -Raw -Encoding UTF8 | ConvertFrom-Json; $TweakData.tweaks = Merge-ById $TweakData.tweaks $extra.tweaks }
+    catch { $script:StartupNotes += "Couldn't read data\$($f.Name): $($_.Exception.Message)" }
+}
+
+# --- Your Repogam settings (Settings tab), kept across updates ---
+$SettingsPath = Join-Path $Root 'settings.json'
+$script:Settings = [pscustomobject]@{ warnConflicts = $true; groupApps = $true; showAdvanced = $true; showBreaks = $true }
+if (Test-Path -LiteralPath $SettingsPath) {
+    try {
+        $saved = Get-Content -LiteralPath $SettingsPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        foreach ($prop in $saved.PSObject.Properties) { if ($script:Settings.PSObject.Properties[$prop.Name]) { $script:Settings.($prop.Name) = [bool]$prop.Value } }
+    } catch { $script:StartupNotes += "Couldn't read settings.json, using defaults." }
+}
+function Save-Settings { $script:Settings | ConvertTo-Json | Set-Content -LiteralPath $SettingsPath -Encoding UTF8 }
+$script:Rebuilding = $false
+
 $MyTweaks = Read-MyJson 'tweaks.json'
 if ($MyTweaks) { $TweakData.tweaks = Merge-ById $TweakData.tweaks $MyTweaks.tweaks }
 $MyApps = Read-MyJson 'apps.json'
@@ -218,7 +236,7 @@ function Restart-Explorer {
 #     and copies it over this folder, keeping everything in $KeepOnUpdate.
 # ---------------------------------------------------------------------------
 $UpdateConfigPath = Join-Path $Root 'update.json'
-$KeepOnUpdate = @('my', 'profiles', 'update.json', 'repogam.log', '.git')
+$KeepOnUpdate = @('my', 'profiles', 'update.json', 'settings.json', 'repogam.log', '.git')
 
 function Get-UpdateConfig {
     if (-not (Test-Path -LiteralPath $UpdateConfigPath)) { return $null }
@@ -466,6 +484,18 @@ function Test-LookState($look) {
           </ScrollViewer>
         </DockPanel>
       </TabItem>
+      <TabItem Header="  Settings  ">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="0,0,12,0">
+            <TextBlock Text="Changes apply right away and are remembered." Foreground="#555555" Margin="0,0,0,4"/>
+            <CheckBox x:Name="SetWarn" Margin="0,8,0,0" Content="Warn me when I tick two things that clash or do the same job"/>
+            <CheckBox x:Name="SetGroup" Margin="0,8,0,0" Content="Split the Install tab into sub-categories (untick for one A-Z list)"/>
+            <CheckBox x:Name="SetAdvanced" Margin="0,8,0,0" Content="Show ADVANCED tweaks"/>
+            <CheckBox x:Name="SetBreaks" Margin="0,8,0,0" Content="Show the 'What stops working' arrows"/>
+            <CheckBox x:Name="SetUpdates" Margin="0,8,0,0" Content="Check for updates when Repogam starts"/>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
     </TabControl>
 
     <TextBlock Grid.Row="2" Text="Log" FontWeight="SemiBold" Margin="0,12,0,4"/>
@@ -528,7 +558,7 @@ function New-OptionRow($panel, [string]$title, [string]$desc, $tag, [string]$bad
     [void]$panel.Children.Add($cb)
 
     # "What stops working": a small arrow. Hover it to see the label, click it to read the details.
-    if ($breaks) {
+    if ($breaks -and $script:Settings.showBreaks) {
         $arrow = [string][char]0x25B8
         $hdr = New-Object System.Windows.Controls.TextBlock
         $hdr.Text = $arrow
@@ -558,14 +588,21 @@ function New-OptionRow($panel, [string]$title, [string]$desc, $tag, [string]$bad
 
 # --- Tweaks tab ---
 $script:TweakBoxes = New-Object System.Collections.ArrayList
-foreach ($group in ($TweakData.tweaks | Group-Object -Property category)) {
-    Add-Header $TweakPanel $group.Name
-    foreach ($t in $group.Group) {
-        $badge = if ($t.level -eq 'advanced') { 'ADVANCED' } else { '' }
-        $cb = New-OptionRow $TweakPanel $t.name $t.description $t $badge ([string]$t.breaks)
-        [void]$script:TweakBoxes.Add($cb)
+function Build-TweakList {
+    $keep = @($script:TweakBoxes | Where-Object { $_.IsChecked } | ForEach-Object { $_.Tag.id })
+    $TweakPanel.Children.Clear(); $script:TweakBoxes.Clear()
+    $list = @($TweakData.tweaks | Where-Object { $script:Settings.showAdvanced -or $_.level -ne 'advanced' })
+    foreach ($group in ($list | Group-Object -Property category)) {
+        Add-Header $TweakPanel $group.Name
+        foreach ($t in $group.Group) {
+            $badge = if ($t.level -eq 'advanced') { 'ADVANCED' } else { '' }
+            $cb = New-OptionRow $TweakPanel $t.name $t.description $t $badge ([string]$t.breaks)
+            $cb.IsChecked = ($keep -contains $t.id)
+            [void]$script:TweakBoxes.Add($cb)
+        }
     }
 }
+Build-TweakList
 
 # --- Startup tab ---
 $script:StartupBoxes = New-Object System.Collections.ArrayList
@@ -584,22 +621,57 @@ Build-StartupList
 
 # --- Install tab ---
 $script:AppBoxes = New-Object System.Collections.ArrayList
-foreach ($cat in $AppData.categories) {
-    Add-Header $AppPanel $cat.name
-    foreach ($app in $cat.apps) {
-        $cb = New-OptionRow $AppPanel $app.name $app.description $app $(if ($app.url) { 'WEBSITE' } else { '' }) ([string]$app.breaks)
-        [void]$script:AppBoxes.Add($cb)
+# Warn when two ticked apps share a job (apps.json "groups" + "conflictGroups")
+function Test-AppClash($src) {
+    if ($script:Rebuilding -or -not $script:Settings.warnConflicts) { return }
+    $mine = @($src.Tag.groups)
+    if ($mine.Count -eq 0) { return }
+    foreach ($other in $script:AppBoxes) {
+        if ($other -eq $src -or -not $other.IsChecked) { continue }
+        $shared = @(@($other.Tag.groups) | Where-Object { $mine -contains $_ })
+        if ($shared.Count -eq 0) { continue }
+        $why = $AppData.conflictGroups.($shared[0])
+        $msg = "$($src.Tag.name) and $($other.Tag.name) both $why, so running them together will clash.`n`nKeep both ticked?"
+        $ans = [System.Windows.MessageBox]::Show($msg, 'Repogam - these clash', 'YesNo', 'Warning')
+        if ("$ans" -ne 'Yes') { $src.IsChecked = $false } else { Write-Log "Kept both $($src.Tag.name) and $($other.Tag.name) ticked." }
+        return
     }
 }
+function Build-AppList {
+    $keep = @($script:AppBoxes | Where-Object { $_.IsChecked } | ForEach-Object { "$($_.Tag.id)$($_.Tag.url)" })
+    $script:Rebuilding = $true
+    $AppPanel.Children.Clear(); $script:AppBoxes.Clear()
+    $cats = if ($script:Settings.groupApps) { $AppData.categories } else {
+        @([pscustomobject]@{ name = 'All apps (A-Z)'; apps = @($AppData.categories | ForEach-Object { $_.apps } | Sort-Object name) })
+    }
+    foreach ($cat in $cats) {
+        Add-Header $AppPanel $cat.name
+        foreach ($app in $cat.apps) {
+            $cb = New-OptionRow $AppPanel $app.name $app.description $app $(if ($app.url) { 'WEBSITE' } else { '' }) ([string]$app.breaks)
+            $cb.IsChecked = ($keep -contains "$($app.id)$($app.url)")
+            $cb.Add_Checked({ param($s, $e) Test-AppClash $s })
+            [void]$script:AppBoxes.Add($cb)
+        }
+    }
+    $script:Rebuilding = $false
+}
+Build-AppList
 
 # --- Customize tab ---
 $script:LookBoxes = New-Object System.Collections.ArrayList
-foreach ($look in $LookData.looks) {
-    $cb = New-OptionRow $LookPanel $look.name $look.description $look '' ([string]$look.breaks)
-    [void]$script:LookBoxes.Add($cb)
-}
 function Sync-LookBoxes { foreach ($cb in $script:LookBoxes) { $cb.IsChecked = (Test-LookState $cb.Tag) } }
-Sync-LookBoxes
+function Build-LookList {
+    $LookPanel.Children.Clear(); $script:LookBoxes.Clear()
+    foreach ($group in ($LookData.looks | Group-Object -Property category)) {
+        if ($group.Name) { Add-Header $LookPanel $group.Name }
+        foreach ($look in $group.Group) {
+            $cb = New-OptionRow $LookPanel $look.name $look.description $look '' ([string]$look.breaks)
+            [void]$script:LookBoxes.Add($cb)
+        }
+    }
+    Sync-LookBoxes
+}
+Build-LookList
 
 foreach ($link in $LookData.configLinks) {
     $btn = New-Object System.Windows.Controls.Button
@@ -760,18 +832,46 @@ function Start-WingetWindow([string[]]$lines, [string]$title) {
     if (-not $dlg.ShowDialog()) { return }
     try { $p = Get-Content -LiteralPath $dlg.FileName -Raw -Encoding UTF8 | ConvertFrom-Json }
     catch { Write-Log "Couldn't read that profile: $($_.Exception.Message)"; return }
+    $script:Rebuilding = $true
     foreach ($cb in $script:TweakBoxes) { $cb.IsChecked = (@($p.tweaks) -contains $cb.Tag.id) }
     foreach ($cb in $script:AppBoxes)   { $cb.IsChecked = (@($p.apps)   -contains "$($cb.Tag.id)$($cb.Tag.url)") }
     foreach ($cb in $script:LookBoxes) {
         $v = $p.looks.($cb.Tag.id)
         if ($null -ne $v) { $cb.IsChecked = [bool]$v }
     }
+    $script:Rebuilding = $false
     Write-Log "Profile loaded from $($dlg.FileName). Nothing changed yet: press Apply on each tab to use it."
 })
 
 # ---------------------------------------------------------------------------
 # 8. Go
 # ---------------------------------------------------------------------------
+# --- Settings tab ---
+$setMap = [ordered]@{ SetWarn = 'warnConflicts'; SetGroup = 'groupApps'; SetAdvanced = 'showAdvanced'; SetBreaks = 'showBreaks' }
+foreach ($n in $setMap.Keys) {
+    $box = Find $n
+    $box.Tag = $setMap[$n]
+    $box.IsChecked = [bool]$script:Settings.($setMap[$n])
+    $box.Add_Click({
+        param($s, $e)
+        $script:Settings.($s.Tag) = [bool]$s.IsChecked
+        Save-Settings
+        Build-TweakList; Build-AppList; Build-LookList
+        Write-Log ("Setting: {0} -> {1}" -f $s.Content, $(if ($s.IsChecked) { 'on' } else { 'off' }))
+    })
+}
+$updBox = Find 'SetUpdates'
+$cfg0 = Get-UpdateConfig
+$updBox.IsChecked = -not ($cfg0 -and $cfg0.checkOnStart -eq $false)
+$updBox.Add_Click({
+    param($s, $e)
+    $c = Get-UpdateConfig
+    if (-not $c) { Write-Log 'No update.json found, so there is nothing to change.'; return }
+    $c | Add-Member -NotePropertyName checkOnStart -NotePropertyValue ([bool]$s.IsChecked) -Force
+    $c | ConvertTo-Json | Set-Content -LiteralPath $UpdateConfigPath -Encoding UTF8
+    Write-Log ("Setting: check for updates on start -> {0}" -f $(if ($s.IsChecked) { 'on' } else { 'off' }))
+})
+
 $script:Window.Title = "Repogam $Version"
 $script:Window.Icon = $script:Window.Resources['Logo']
 (Find 'TitleText').Text = "Repogam $Version"
